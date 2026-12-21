@@ -1,0 +1,103 @@
+<main class="fee-status-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Finance</p>
+      <h1>Fee Payment Status</h1>
+      <p class="page-description">Review fee collections and balances by student.</p>
+    </div>
+  </header>
+
+  <section class="summary-grid" aria-label="Payment summary">
+    <article class="summary-card summary-card--paid">
+      <span class="summary-label">Paid</span>
+      <strong class="summary-count">{{ displayedSummary.paidCount }}</strong>
+      <span class="summary-amount">{{ formatCurrency(paidCollected) }} collected</span>
+    </article>
+    <article class="summary-card summary-card--partial">
+      <span class="summary-label">Partially Paid</span>
+      <strong class="summary-count">{{ displayedSummary.partiallyPaidCount }}</strong>
+      <span class="summary-amount">
+        {{ formatCurrency(partiallyPaidTotal) }} collected
+      </span>
+    </article>
+    <article class="summary-card summary-card--unpaid">
+      <span class="summary-label">Unpaid</span>
+      <strong class="summary-count">{{ displayedSummary.unpaidCount }}</strong>
+      <span class="summary-amount">
+        {{ formatCurrency(unpaidOutstanding) }} outstanding
+      </span>
+    </article>
+    <article class="summary-card summary-card--students">
+      <span class="summary-label">Total Students</span>
+      <strong class="summary-count">{{ displayedSummary.totalStudents }}</strong>
+      <span class="summary-amount">
+        {{ formatCurrency(displayedSummary.totalExpected) }} expected
+      </span>
+    </article>
+  </section>
+
+  <section class="student-list" aria-labelledby="student-list-heading">
+    <div class="list-header">
+      <div>
+        <h2 id="student-list-heading">Students</h2>
+        <p>Filter students by their fee payment status.</p>
+      </div>
+      <div class="filter-buttons" role="group" aria-label="Filter by payment status">
+        <button
+          *ngFor="let filter of filters"
+          type="button"
+          [class.active]="selectedFilter === filter.value"
+          [attr.aria-pressed]="selectedFilter === filter.value"
+          (click)="selectFilter(filter.value)">
+          {{ filter.label }}
+        </button>
+      </div>
+    </div>
+
+    <p *ngIf="errorMessage" class="message message--error" role="alert">{{ errorMessage }}</p>
+    <p *ngIf="isLoading" class="message" role="status">Loading payment status…</p>
+
+    <div class="table-wrap" *ngIf="!isLoading && !errorMessage">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Admission No.</th>
+            <th scope="col">Class</th>
+            <th scope="col" class="numeric">Total Fees</th>
+            <th scope="col" class="numeric">Paid</th>
+            <th scope="col" class="numeric">Balance</th>
+            <th scope="col">Status</th>
+            <th scope="col">Last Payment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td data-label="Student">{{ student.studentName }}</td>
+            <td data-label="Admission No.">{{ student.admissionNumber }}</td>
+            <td data-label="Class">{{ student.className || '—' }}</td>
+            <td data-label="Total Fees" class="numeric">{{ formatCurrency(student.totalFees) }}</td>
+            <td data-label="Paid" class="numeric">{{ formatCurrency(student.amountPaid) }}</td>
+            <td
+              data-label="Balance"
+              class="numeric"
+              [class.negative-balance]="student.balance < 0">
+              {{ formatCurrency(student.balance) }}
+            </td>
+            <td data-label="Status">
+              <span class="status-badge" [ngClass]="getStatusClass(student.status)">
+                {{ getStatusLabel(student.status) }}
+              </span>
+            </td>
+            <td data-label="Last Payment">
+              {{ student.lastPaymentDate ? (student.lastPaymentDate | date:'mediumDate') : '—' }}
+            </td>
+          </tr>
+          <tr *ngIf="students.length === 0">
+            <td colspan="8" class="empty-state">No students match this payment status.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

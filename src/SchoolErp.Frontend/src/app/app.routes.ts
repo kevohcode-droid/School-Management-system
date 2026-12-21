@@ -30,6 +30,7 @@ import { StudentFeesComponent } from './components/student-portal/student-fees/s
 import { StudentPerformanceComponent } from './components/student-portal/student-performance/student-performance';
 import { StudentProfileComponent } from './components/student-portal/student-profile/student-profile';
 import { studentGuard } from './guards/student.guard';
+import { FeePaymentStatusComponent } from './features/accountant/pages/fee-payment-status.component';
 
 export const routes: Routes = [
   {
@@ -73,6 +74,7 @@ export const routes: Routes = [
       { path: 'receipts', component: FeesComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'SuperAdmin', 'Accountant'] } },
       { path: 'fee-structures', component: FeesComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'SuperAdmin', 'Accountant'] } },
       { path: 'payment-methods', component: FeesComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'SuperAdmin', 'Accountant'] } },
+      { path: 'accountant/fee-status', component: FeePaymentStatusComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'Accountant', 'SuperAdmin'] } },
       { path: 'settings', component: SystemSettingsComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'SuperAdmin'] } },
       { path: 'database-center', component: DatabaseCenterComponent, canActivate: [roleGuard], data: { roles: ['SuperAdmin'] } },
       { path: 'import-center', component: ImportCenterComponent, canActivate: [roleGuard], data: { roles: ['Admin', 'SuperAdmin'] } },
